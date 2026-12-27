@@ -78,6 +78,7 @@ export function useQuery<T>(read: (db: store.Database) => Promise<T>, deps: read
       current = false;
     };
     // `read` is a new function on every render; `deps` says what it depends on.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [db, version, ...deps]);
 
   if (error) throw error;
